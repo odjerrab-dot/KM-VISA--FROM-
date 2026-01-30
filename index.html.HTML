@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Visa Application Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body.rtl .section-header {
+            flex-direction: row-reverse;
+        }
+
+        body.rtl .btn-group {
+            direction: ltr;
+        }
+
+        body.rtl select {
+            background-position: left 12px center;
+            padding-left: 44px;
+            padding-right: 16px;
+        }
+
+        body.rtl .checkbox-group {
+            flex-direction: row-reverse;
+        }
+
+        body.rtl .form-row {
+            direction: rtl;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .progress-container {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--error);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: var(--card);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 44px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 400px) {
+            .language-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .language-card {
+            background: var(--bg);
+            border: 3px solid var(--border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .language-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(14, 165, 233, 0.1));
+        }
+
+        .language-flag {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+        }
+
+        .language-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .language-native {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 500px) {
+            .country-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .country-card {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .country-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .country-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(14, 165, 233, 0.1));
+        }
+
+        .country-flag {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .country-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .country-type {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(14, 165, 233, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+        }
+
+        .success-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 24px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .success-message {
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .ref-number {
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .field-hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .welcome-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .welcome-text {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .other-country-input {
+            margin-top: 16px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-icon">✈️</div>
+        <h1 id="headerTitle">Visa Application Portal</h1>
+        <p id="headerSubtitle">Complete your application securely</p>
+    </header>
+
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Step 1 of 11</div>
+        </div>
+
+        <!-- STEP 0: Language Selection -->
+        <div class="step active" id="step0">
+            <div class="section-card">
+                <div class="welcome-card">
+                    <div class="welcome-icon">🌐</div>
+                    <h2 class="welcome-title">
+                        Choose Your Language<br>
+                        <span style="font-size: 1.1rem; color: var(--text-light);">اختر لغتك</span><br>
+                        <span style="font-size: 1.1rem; color: var(--text-light);">Choisissez votre langue</span>
+                    </h2>
+                </div>
+
+                <div class="language-grid">
+                    <div class="language-card" data-lang="ar" onclick="selectLanguage('ar')">
+                        <div class="language-flag">🇸🇦</div>
+                        <div class="language-name">العربية</div>
+                        <div class="language-native">Arabic</div>
+                    </div>
+                    <div class="language-card" data-lang="fr" onclick="selectLanguage('fr')">
+                        <div class="language-flag">🇫🇷</div>
+                        <div class="language-name">Français</div>
+                        <div class="language-native">French</div>
+                    </div>
+                    <div class="language-card" data-lang="en" onclick="selectLanguage('en')">
+                        <div class="language-flag">🇬🇧</div>
+                        <div class="language-name">English</div>
+                        <div class="language-native">English</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <button type="button" class="btn btn-primary" onclick="confirmLanguage()">
+                        Continue / متابعة / Continuer →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 1: Country Selection -->
+        <div class="step" id="step1">
+            <div class="section-card">
+                <div class="welcome-card">
+                    <div class="welcome-icon">🌍</div>
+                    <h2 class="welcome-title" data-translate="welcomeTitle">Welcome to Your Visa Application</h2>
+                    <p class="welcome-text" data-translate="welcomeText">Please select your destination country to begin.</p>
+                </div>
+
+                <label class="required" data-translate="selectDestination">Select Destination Country</label>
+                <div class="country-grid">
+                    <div class="country-card" data-country="Schengen Zone" onclick="selectCountry(this)">
+                        <div class="country-flag">🇪🇺</div>
+                        <div class="country-name" data-translate="schengen">Schengen</div>
+                        <div class="country-type" data-translate="schengenDesc">26 Countries</div>
+                    </div>
+                    <div class="country-card" data-country="United Kingdom" onclick="selectCountry(this)">
+                        <div class="country-flag">🇬🇧</div>
+                        <div class="country-name" data-translate="uk">UK</div>
+                        <div class="country-type" data-translate="ukDesc">United Kingdom</div>
+                    </div>
+                    <div class="country-card" data-country="United States" onclick="selectCountry(this)">
+                        <div class="country-flag">🇺🇸</div>
+                        <div class="country-name" data-translate="usa">USA</div>
+                        <div class="country-type" data-translate="usaDesc">United States</div>
+                    </div>
+                    <div class="country-card" data-country="Canada" onclick="selectCountry(this)">
+                        <div class="country-flag">🇨🇦</div>
+                        <div class="country-name" data-translate="canada">Canada</div>
+                        <div class="country-type" data-translate="canadaDesc">Canada</div>
+                    </div>
+                    <div class="country-card" data-country="Australia" onclick="selectCountry(this)">
+                        <div class="country-flag">🇦🇺</div>
+                        <div class="country-name" data-translate="australia">Australia</div>
+                        <div class="country-type" data-translate="australiaDesc">Australia</div>
+                    </div>
+                    <div class="country-card" data-country="Other" onclick="selectCountry(this)">
+                        <div class="country-flag">🌐</div>
+                        <div class="country-name" data-translate="other">Other</div>
+                        <div class="country-type" data-translate="otherDesc">Specify Below</div>
+                    </div>
+                </div>
+
+                <div class="other-country-input hidden" id="otherCountryDiv">
+                    <label class="required" data-translate="specifyCountry">Specify Country</label>
+                    <input type="text" id="otherCountry" data-placeholder="enterCountry">
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <button type="button" class="btn btn-primary" onclick="nextStep(1)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Personal Identity -->
+        <div class="step" id="step2">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <div class="section-title" data-translate="personalIdentity">Personal Identity</div>
+                        <div class="section-subtitle" data-translate="asInPassport">As shown in your passport</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="surname">Surname / Family Name</label>
+                    <input type="text" id="surname" required data-placeholder="surnameHint">
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="givenNames">Given Names / First Names</label>
+                    <input type="text" id="givenNames" required data-placeholder="givenNamesHint">
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="previousNames">Previous / Other Names Used</label>
+                    <input type="text" id="previousNames" data-placeholder="previousNamesHint">
+                    <div class="field-hint" data-translate="leaveBlank">Leave blank if not applicable</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="" data-translate="select">Select</option>
+                            <option value="Male" data-translate="male">Male</option>
+                            <option value="Female" data-translate="female">Female</option>
+                            <option value="Other" data-translate="otherGender">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="cityOfBirth">City of Birth</label>
+                        <input type="text" id="cityOfBirth" required data-placeholder="cityTown">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="countryOfBirth">Country of Birth</label>
+                        <input type="text" id="countryOfBirth" required data-placeholder="country">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="currentNationality">Current Nationality</label>
+                        <input type="text" id="currentNationality" required data-placeholder="asInPassport">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="otherNationalities">Other Nationalities Held</label>
+                        <input type="text" id="otherNationalities" data-placeholder="ifAny">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="maritalStatus">Marital Status</label>
+                    <select id="maritalStatus" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Single" data-translate="single">Single</option>
+                        <option value="Married" data-translate="married">Married</option>
+                        <option value="Divorced" data-translate="divorced">Divorced</option>
+                        <option value="Widowed" data-translate="widowed">Widowed</option>
+                        <option value="Separated" data-translate="separated">Separated</option>
+                        <option value="Civil Partnership" data-translate="civilPartnership">Civil Partnership</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: Passport Details -->
+        <div class="step" id="step3">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">📘</div>
+                    <div>
+                        <div class="section-title" data-translate="passportDetails">Passport Details</div>
+                        <div class="section-subtitle" data-translate="currentPassport">Current valid passport information</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p data-translate="passportValidity">ℹ️ Your passport must be valid for at least 6 months beyond your planned travel dates.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="passportNumber">Passport Number</label>
+                    <input type="text" id="passportNumber" required data-placeholder="enterPassportNumber">
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="countryOfIssue">Country of Issue</label>
+                    <input type="text" id="passportCountry" required data-placeholder="issuingCountry">
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="placeOfIssue">Place/City of Issue</label>
+                    <input type="text" id="passportPlace" required data-placeholder="cityWhereIssued">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="issueDate">Date of Issue</label>
+                        <input type="date" id="passportIssueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="expiryDate">Expiry Date</label>
+                        <input type="date" id="passportExpiryDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="passportType">Type of Passport</label>
+                    <select id="passportType" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Ordinary" data-translate="ordinary">Ordinary / Regular</option>
+                        <option value="Diplomatic" data-translate="diplomatic">Diplomatic</option>
+                        <option value="Official" data-translate="official">Official / Service</option>
+                        <option value="Emergency" data-translate="emergency">Emergency / Temporary</option>
+                        <option value="Other" data-translate="otherDocument">Other Travel Document</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: Contact & Residence -->
+        <div class="step" id="step4">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🏠</div>
+                    <div>
+                        <div class="section-title" data-translate="contactResidence">Contact & Residence</div>
+                        <div class="section-subtitle" data-translate="currentContact">Your current contact information</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="streetAddress">Street Address</label>
+                    <input type="text" id="streetAddress" required data-placeholder="addressHint">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="city">City</label>
+                        <input type="text" id="city" required data-placeholder="cityTown">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="stateProvince">State/Province</label>
+                        <input type="text" id="stateProvince" data-placeholder="stateRegion">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="postalCode">Postal/ZIP Code</label>
+                        <input type="text" id="postalCode" required data-placeholder="postalCode">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="countryOfResidence">Country of Residence</label>
+                        <input type="text" id="countryOfResidence" required data-placeholder="currentCountry">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="timeAtAddress">Time at Current Address</label>
+                    <select id="timeAtAddress">
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Less than 1 year" data-translate="lessThan1Year">Less than 1 year</option>
+                        <option value="1-2 years" data-translate="1to2Years">1-2 years</option>
+                        <option value="2-5 years" data-translate="2to5Years">2-5 years</option>
+                        <option value="5+ years" data-translate="5PlusYears">5+ years</option>
+                    </select>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" required data-placeholder="phoneHint">
+                    <div class="field-hint" data-translate="includeCountryCode">Include country code</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="emailAddress">Email Address</label>
+                    <input type="email" id="emailAddress" required placeholder="kmebak889@gmail.com">
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(4)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(4)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 5: Travel Information -->
+        <div class="step" id="step5">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">✈️</div>
+                    <div>
+                        <div class="section-title" data-translate="travelInfo">Travel Information</div>
+                        <div class="section-subtitle" data-translate="tripDetails">Details about your trip</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="purposeOfTravel">Purpose of Travel</label>
+                    <select id="purposeOfTravel" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Tourism" data-translate="tourism">Tourism / Holiday</option>
+                        <option value="Business" data-translate="business">Business</option>
+                        <option value="Visiting Family/Friends" data-translate="visitingFamily">Visiting Family or Friends</option>
+                        <option value="Medical Treatment" data-translate="medical">Medical Treatment</option>
+                        <option value="Education/Study" data-translate="education">Education / Study</option>
+                        <option value="Work" data-translate="work">Work / Employment</option>
+                        <option value="Conference/Event" data-translate="conference">Conference / Event</option>
+                        <option value="Transit" data-translate="transit">Transit</option>
+                        <option value="Other" data-translate="otherPurpose">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="ifOtherSpecify">If Other, Please Specify</label>
+                    <input type="text" id="purposeOther" data-placeholder="describePurpose">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="arrivalDate">Intended Arrival Date</label>
+                        <input type="date" id="arrivalDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="departureDate">Intended Departure Date</label>
+                        <input type="date" id="departureDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="durationOfStay">Duration of Stay</label>
+                        <input type="text" id="durationOfStay" required data-placeholder="durationHint">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" data-translate="entryType">Entry Type Required</label>
+                        <select id="entryType" required>
+                            <option value="" data-translate="select">Select</option>
+                            <option value="Single Entry" data-translate="singleEntry">Single Entry</option>
+                            <option value="Multiple Entry" data-translate="multipleEntry">Multiple Entry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="previousVisits">Have you visited this country before?</label>
+                    <select id="previousVisits" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="noNever">No, never</option>
+                        <option value="Yes" data-translate="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="ifYesDetails">If Yes, provide details</label>
+                    <textarea id="previousVisitDetails" data-placeholder="previousVisitHint"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(5)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(5)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 6: Accommodation -->
+        <div class="step" id="step6">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🏨</div>
+                    <div>
+                        <div class="section-title" data-translate="accommodation">Accommodation Details</div>
+                        <div class="section-subtitle" data-translate="whereStaying">Where will you be staying</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="accommodationType">Type of Accommodation</label>
+                    <select id="accommodationType" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Hotel" data-translate="hotel">Hotel / Hostel</option>
+                        <option value="Rented Apartment" data-translate="rentedApartment">Rented Apartment / Airbnb</option>
+                        <option value="Staying with Friends/Family" data-translate="stayingWithFamily">Staying with Friends/Family</option>
+                        <option value="Company Arranged" data-translate="companyArranged">Company Arranged</option>
+                        <option value="Student Housing" data-translate="studentHousing">Student Housing</option>
+                        <option value="Other" data-translate="otherAccom">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="accommodationName">Accommodation Name</label>
+                    <input type="text" id="accommodationName" required data-placeholder="hotelOrHostName">
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="accommodationAddress">Accommodation Address</label>
+                    <textarea id="accommodationAddress" required data-placeholder="fullAddressWithPostal"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="accommodationPhone">Accommodation Phone Number</label>
+                    <input type="tel" id="accommodationPhone" data-placeholder="hotelOrHostPhone">
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="bookingReference">Booking Reference Number</label>
+                    <input type="text" id="bookingReference" data-placeholder="ifAvailable">
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(6)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(6)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 7: Employment & Financial -->
+        <div class="step" id="step7">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">💼</div>
+                    <div>
+                        <div class="section-title" data-translate="employmentFinancial">Employment & Financial Status</div>
+                        <div class="section-subtitle" data-translate="workAndFunding">Your work and funding information</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="employmentStatus">Current Employment Status</label>
+                    <select id="employmentStatus" required onchange="toggleEmployerFields()">
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Employed" data-translate="employed">Employed</option>
+                        <option value="Self-Employed" data-translate="selfEmployed">Self-Employed</option>
+                        <option value="Business Owner" data-translate="businessOwner">Business Owner</option>
+                        <option value="Student" data-translate="student">Student</option>
+                        <option value="Retired" data-translate="retired">Retired</option>
+                        <option value="Unemployed" data-translate="unemployed">Unemployed</option>
+                        <option value="Homemaker" data-translate="homemaker">Homemaker</option>
+                    </select>
+                </div>
+
+                <div id="employerFields">
+                    <div class="form-group">
+                        <label data-translate="employerName">Employer / Company / School Name</label>
+                        <input type="text" id="employerName" data-placeholder="organizationName">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="employerAddress">Employer / School Address</label>
+                        <textarea id="employerAddress" data-placeholder="fullAddress"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-translate="jobTitle">Your Position / Title</label>
+                            <input type="text" id="jobTitle" data-placeholder="yourRole">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-translate="employerPhone">Employer Phone</label>
+                            <input type="tel" id="employerPhone" data-placeholder="workPhone">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="monthlyIncome">Monthly Income (Approximate)</label>
+                    <select id="monthlyIncome" required>
+                        <option value="" data-translate="selectRange">Select Range</option>
+                        <option value="Under $1,000" data-translate="under1000">Under $1,000</option>
+                        <option value="$1,000 - $2,500" data-translate="1000to2500">$1,000 - $2,500</option>
+                        <option value="$2,500 - $5,000" data-translate="2500to5000">$2,500 - $5,000</option>
+                        <option value="$5,000 - $10,000" data-translate="5000to10000">$5,000 - $10,000</option>
+                        <option value="Over $10,000" data-translate="over10000">Over $10,000</option>
+                        <option value="Not Applicable" data-translate="notApplicable">Not Applicable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="tripSponsor">Who is paying for this trip?</label>
+                    <select id="tripSponsor" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Self" data-translate="myself">Myself</option>
+                        <option value="Employer" data-translate="employerCompany">Employer / Company</option>
+                        <option value="Spouse" data-translate="spousePartner">Spouse / Partner</option>
+                        <option value="Parents" data-translate="parents">Parents</option>
+                        <option value="Other Family" data-translate="otherFamily">Other Family Member</option>
+                        <option value="Host/Inviter" data-translate="hostInviter">Host / Inviting Party</option>
+                        <option value="Other" data-translate="otherSponsor">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="sponsorDetails">If sponsored by someone else, provide their details</label>
+                    <textarea id="sponsorDetails" data-placeholder="sponsorDetailsHint"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(7)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(7)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 8: Travel History -->
+        <div class="step" id="step8">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🛂</div>
+                    <div>
+                        <div class="section-title" data-translate="travelHistory">Travel History</div>
+                        <div class="section-subtitle" data-translate="previousVisaTravel">Previous visa and travel information</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p data-translate="honestWarning">⚠️ Please answer all questions honestly. False information may result in visa refusal.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="countriesVisited">Countries visited in the last 10 years</label>
+                    <textarea id="countriesVisited" required data-placeholder="countriesVisitedHint"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="visaRefused">Have you ever been refused a visa to any country?</label>
+                    <select id="visaRefusal" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="no">No</option>
+                        <option value="Yes" data-translate="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="ifYesDetails">If Yes, provide details</label>
+                    <textarea id="visaRefusalDetails" data-placeholder="refusalDetailsHint"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="overstayed">Have you ever overstayed a visa?</label>
+                    <select id="overstayHistory" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="no">No</option>
+                        <option value="Yes" data-translate="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="ifYesDetails">If Yes, provide details</label>
+                    <textarea id="overstayDetails" data-placeholder="overstayDetailsHint"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="deported">Have you ever been deported or removed from any country?</label>
+                    <select id="deportationHistory" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="no">No</option>
+                        <option value="Yes" data-translate="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="ifYesDetails">If Yes, provide details</label>
+                    <textarea id="deportationDetails" data-placeholder="deportationDetailsHint"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(8)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(8)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 9: Family & Host Information -->
+        <div class="step" id="step9">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">👨‍👩‍👧‍👦</div>
+                    <div>
+                        <div class="section-title" data-translate="familyInfo">Family Information</div>
+                        <div class="section-subtitle" data-translate="immediateFamilyDetails">Immediate family details</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-translate="fatherName">Father's Full Name</label>
+                        <input type="text" id="fatherName" data-placeholder="fatherNameHint">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="fatherNationality">Father's Nationality</label>
+                        <input type="text" id="fatherNationality" data-placeholder="nationality">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-translate="motherName">Mother's Full Name</label>
+                        <input type="text" id="motherName" data-placeholder="motherNameHint">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="motherNationality">Mother's Nationality</label>
+                        <input type="text" id="motherNationality" data-placeholder="nationality">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label data-translate="spouseName">Spouse's Full Name (if married)</label>
+                    <input type="text" id="spouseName" data-placeholder="spouseNameHint">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-translate="spouseDOB">Spouse's Date of Birth</label>
+                        <input type="date" id="spouseDOB">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="spouseNationality">Spouse's Nationality</label>
+                        <input type="text" id="spouseNationality" data-placeholder="nationality">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="hasChildren">Do you have children?</label>
+                    <select id="hasChildren">
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="no">No</option>
+                        <option value="Yes" data-translate="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="childrenDetails">If Yes, provide children's names and dates of birth</label>
+                    <textarea id="childrenDetails" data-placeholder="childrenDetailsHint"></textarea>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🤝</div>
+                    <div>
+                        <div class="section-title" data-translate="hostInfo">Host / Inviter Information</div>
+                        <div class="section-subtitle" data-translate="ifApplicable">If applicable</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="hasHost">Are you being invited by someone in the destination country?</label>
+                    <select id="hasHost" onchange="toggleHostFields()">
+                        <option value="" data-translate="select">Select</option>
+                        <option value="No" data-translate="no">No</option>
+                        <option value="Yes - Individual" data-translate="yesIndividual">Yes - An Individual</option>
+                        <option value="Yes - Company" data-translate="yesCompany">Yes - A Company/Organization</option>
+                    </select>
+                </div>
+
+                <div id="hostFields" class="hidden">
+                    <div class="form-group">
+                        <label data-translate="hostName">Host/Inviter Name</label>
+                        <input type="text" id="hostName" data-placeholder="personOrCompanyName">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="hostRelationship">Relationship to You</label>
+                        <input type="text" id="hostRelationship" data-placeholder="relationshipHint">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="hostAddress">Host Address</label>
+                        <textarea id="hostAddress" data-placeholder="fullAddressDestination"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-translate="hostPhone">Host Phone Number</label>
+                            <input type="tel" id="hostPhone" data-placeholder="phoneWithCode">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-translate="hostEmail">Host Email</label>
+                            <input type="email" id="hostEmail" data-placeholder="emailAddress">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(9)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(9)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 10: Emergency Contact -->
+        <div class="step" id="step10">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🆘</div>
+                    <div>
+                        <div class="section-title" data-translate="emergencyContact">Emergency Contact</div>
+                        <div class="section-subtitle" data-translate="emergencyContactDesc">Someone to contact in case of emergency</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="emergencyName">Emergency Contact Full Name</label>
+                    <input type="text" id="emergencyName" required data-placeholder="fullName">
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="emergencyRelationship">Relationship to You</label>
+                    <input type="text" id="emergencyRelationship" required data-placeholder="emergencyRelationshipHint">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required" data-translate="emergencyPhone">Emergency Contact Phone</label>
+                        <input type="tel" id="emergencyPhone" required data-placeholder="phoneHint">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="emergencyEmail">Emergency Contact Email</label>
+                        <input type="email" id="emergencyEmail" data-placeholder="emailIfAvailable">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="emergencyAddress">Emergency Contact Address</label>
+                    <textarea id="emergencyAddress" data-placeholder="fullAddress"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(10)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(10)" data-translate="continue">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 11: Declarations -->
+        <div class="step" id="step11">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">✅</div>
+                    <div>
+                        <div class="section-title" data-translate="declarations">Declarations</div>
+                        <div class="section-subtitle" data-translate="readAndConfirm">Please read and confirm each statement</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="travelInsurance">Do you have travel insurance for this trip?</label>
+                    <select id="travelInsurance" required>
+                        <option value="" data-translate="select">Select</option>
+                        <option value="Yes - Already purchased" data-translate="yesAlreadyPurchased">Yes - Already purchased</option>
+                        <option value="Yes - Will purchase before travel" data-translate="yesWillPurchase">Yes - Will purchase before travel</option>
+                        <option value="No" data-translate="no">No</option>
+                    </select>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dec1" required>
+                    <label for="dec1" class="checkbox-label" data-translate="declarationTruth">I declare that all information provided in this application is true, complete, and accurate to the best of my knowledge.</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dec2" required>
+                    <label for="dec2" class="checkbox-label" data-translate="declarationFalseInfo">I understand that providing false or misleading information may result in visa refusal and may affect future visa applications.</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dec3" required>
+                    <label for="dec3" class="checkbox-label" data-translate="declarationDataConsent">I consent to my personal data being processed for the purpose of this visa application.</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dec4" required>
+                    <label for="dec4" class="checkbox-label" data-translate="declarationDocuments">I understand that I may be required to provide additional documents and attend an interview as part of the visa application process.</label>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" data-translate="digitalSignature">Digital Signature (Type your full name)</label>
+                    <input type="text" id="digitalSignature" required data-placeholder="typeFullName">
+                    <div class="field-hint" data-translate="signatureHint">By typing your name, you are electronically signing this application</div>
+                </div>
+
+                <div class="form-group">
+                    <label data-translate="additionalNotes">Additional Notes or Comments</label>
+                    <textarea id="additionalNotes" data-placeholder="additionalInfoHint"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(11)" data-translate="back">← Back</button>
+                    <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitForm()" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <span id="submitText" data-translate="submit">Submit Application ✓</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Page -->
+        <div class="step" id="successPage">
+            <div class="section-card">
+                <div class="success-container">
+                    <div class="success-icon">✓</div>
+                    <h2 class="success-title" data-translate="successTitle">Application Submitted!</h2>
+                    <p class="success-message" data-translate="successMessage">Your visa application has been successfully submitted. We have received all your information and will process it shortly.</p>
+                    
+                    <div class="ref-number">
+                        <span data-translate="reference">Reference:</span> <span id="displayRef">VSA-XXXXXX</span>
+                    </div>
+
+                    <p style="color: var(--text-light); font-size: 0.9rem;" data-translate="saveReference">
+                        Please save this reference number for your records.
+                    </p>
+
+                    <div style="margin-top: 30px;">
+                        <button type="button" class="btn btn-secondary" onclick="location.reload()" data-translate="submitAnother">Submit Another Application</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p data-translate="securePortal">Secure Visa Application Portal</p>
+        <p>© 2025</p>
+    </footer>
+
+    <script>
+        // ===========================================
+        // GOOGLE SHEETS URL - PASTE YOUR URL HERE
+        // ===========================================
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+        // ===========================================
+        // TRANSLATIONS
+        // ===========================================
+        const translations = {
+            en: {
+                headerTitle: "Visa Application Portal",
+                headerSubtitle: "Complete your application securely",
+                stepOf: "Step {current} of {total}",
+                continue: "Continue →",
+                back: "← Back",
+                submit: "Submit Application ✓",
+                submitting: "Submitting...",
+                submitAnother: "Submit Another Application",
+                welcomeTitle: "Welcome to Your Visa Application",
+                welcomeText: "Please select your destination country to begin.",
+                selectDestination: "Select Destination Country",
+                schengen: "Schengen",
+                schengenDesc: "26 Countries",
+                uk: "UK",
+                ukDesc: "United Kingdom",
+                usa: "USA",
+                usaDesc: "United States",
+                canada: "Canada",
+                canadaDesc: "Canada",
+                australia: "Australia",
+                australiaDesc: "Australia",
+                other: "Other",
+                otherDesc: "Specify Below",
+                specifyCountry: "Specify Country",
+                enterCountry: "Enter country name",
+                personalIdentity: "Personal Identity",
+                asInPassport: "As shown in your passport",
+                surname: "Surname / Family Name",
+                surnameHint: "As shown in passport",
+                givenNames: "Given Names / First Names",
+                givenNamesHint: "All given names",
+                previousNames: "Previous / Other Names Used",
+                previousNamesHint: "Maiden name, aliases, etc.",
+                leaveBlank: "Leave blank if not applicable",
+                gender: "Gender",
+                select: "Select",
+                male: "Male",
+                female: "Female",
+                otherGender: "Other",
+                dateOfBirth: "Date of Birth",
+                cityOfBirth: "City of Birth",
+                cityTown: "City/Town",
+                countryOfBirth: "Country of Birth",
+                country: "Country",
+                currentNationality: "Current Nationality",
+                otherNationalities: "Other Nationalities Held",
+                ifAny: "If any",
+                maritalStatus: "Marital Status",
+                single: "Single",
+                married: "Married",
+                divorced: "Divorced",
+                widowed: "Widowed",
+                separated: "Separated",
+                civilPartnership: "Civil Partnership",
+                passportDetails: "Passport Details",
+                currentPassport: "Current valid passport information",
+                passportValidity: "ℹ️ Your passport must be valid for at least 6 months beyond your planned travel dates.",
+                passportNumber: "Passport Number",
+                enterPassportNumber: "Enter passport number",
+                countryOfIssue: "Country of Issue",
+                issuingCountry: "Issuing country",
+                placeOfIssue: "Place/City of Issue",
+                cityWhereIssued: "City where issued",
+                issueDate: "Date of Issue",
+                expiryDate: "Expiry Date",
+                passportType: "Type of Passport",
+                ordinary: "Ordinary / Regular",
+                diplomatic: "Diplomatic",
+                official: "Official / Service",
+                emergency: "Emergency / Temporary",
+                otherDocument: "Other Travel Document",
+                contactResidence: "Contact & Residence",
+                currentContact: "Your current contact information",
+                streetAddress: "Street Address",
+                addressHint: "House/Apt number, Street name",
+                city: "City",
+                stateProvince: "State/Province",
+                stateRegion: "State/Region",
+                postalCode: "Postal/ZIP Code",
+                countryOfResidence: "Country of Residence",
+                currentCountry: "Current country",
+                timeAtAddress: "Time at Current Address",
+                lessThan1Year: "Less than 1 year",
+                "1to2Years": "1-2 years",
+                "2to5Years": "2-5 years",
+                "5PlusYears": "5+ years",
+                phoneNumber: "Phone Number",
+                phoneHint: "+1 234 567 8900",
+                includeCountryCode: "Include country code",
+                emailAddress: "Email Address",
+                travelInfo: "Travel Information",
+                tripDetails: "Details about your trip",
+                purposeOfTravel: "Purpose of Travel",
+                tourism: "Tourism / Holiday",
+                business: "Business",
+                visitingFamily: "Visiting Family or Friends",
+                medical: "Medical Treatment",
+                education: "Education / Study",
+                work: "Work / Employment",
+                conference: "Conference / Event",
+                transit: "Transit",
+                otherPurpose: "Other",
+                ifOtherSpecify: "If Other, Please Specify",
+                describePurpose: "Describe purpose",
+                arrivalDate: "Intended Arrival Date",
+                departureDate: "Intended Departure Date",
+                durationOfStay: "Duration of Stay",
+                durationHint: "e.g., 14 days",
+                entryType: "Entry Type Required",
+                singleEntry: "Single Entry",
+                multipleEntry: "Multiple Entry",
+                previousVisits: "Have you visited this country before?",
+                noNever: "No, never",
+                yes: "Yes",
+                no: "No",
+                ifYesDetails: "If Yes, provide details",
+                previousVisitHint: "Dates and duration of previous visits",
+                accommodation: "Accommodation Details",
+                whereStaying: "Where will you be staying",
+                accommodationType: "Type of Accommodation",
+                hotel: "Hotel / Hostel",
+                rentedApartment: "Rented Apartment / Airbnb",
+                stayingWithFamily: "Staying with Friends/Family",
+                companyArranged: "Company Arranged",
+                studentHousing: "Student Housing",
+                otherAccom: "Other",
+                accommodationName: "Accommodation Name",
+                hotelOrHostName: "Hotel name or host's name",
+                accommodationAddress: "Accommodation Address",
+                fullAddressWithPostal: "Full address including city and postal code",
+                accommodationPhone: "Accommodation Phone Number",
+                hotelOrHostPhone: "Hotel or host phone number",
+                bookingReference: "Booking Reference Number",
+                ifAvailable: "If available",
+                employmentFinancial: "Employment & Financial Status",
+                workAndFunding: "Your work and funding information",
+                employmentStatus: "Current Employment Status",
+                employed: "Employed",
+                selfEmployed: "Self-Employed",
+                businessOwner: "Business Owner",
+                student: "Student",
+                retired: "Retired",
+                unemployed: "Unemployed",
+                homemaker: "Homemaker",
+                employerName: "Employer / Company / School Name",
+                organizationName: "Organization name",
+                employerAddress: "Employer / School Address",
+                fullAddress: "Full address",
+                jobTitle: "Your Position / Title",
+                yourRole: "Your role",
+                employerPhone: "Employer Phone",
+                workPhone: "Work phone",
+                monthlyIncome: "Monthly Income (Approximate)",
+                selectRange: "Select Range",
+                under1000: "Under $1,000",
+                "1000to2500": "$1,000 - $2,500",
+                "2500to5000": "$2,500 - $5,000",
+                "5000to10000": "$5,000 - $10,000",
+                over10000: "Over $10,000",
+                notApplicable: "Not Applicable",
+                tripSponsor: "Who is paying for this trip?",
+                myself: "Myself",
+                employerCompany: "Employer / Company",
+                spousePartner: "Spouse / Partner",
+                parents: "Parents",
+                otherFamily: "Other Family Member",
+                hostInviter: "Host / Inviting Party",
+                otherSponsor: "Other",
+                sponsorDetails: "If sponsored by someone else, provide their details",
+                sponsorDetailsHint: "Name, relationship, and contact information of sponsor",
+                travelHistory: "Travel History",
+                previousVisaTravel: "Previous visa and travel information",
+                honestWarning: "⚠️ Please answer all questions honestly. False information may result in visa refusal.",
+                countriesVisited: "Countries visited in the last 10 years",
+                countriesVisitedHint: "List countries visited (e.g., France 2022, UAE 2021)",
+                visaRefused: "Have you ever been refused a visa to any country?",
+                refusalDetailsHint: "Country, year, and reason if known",
+                overstayed: "Have you ever overstayed a visa?",
+                overstayDetailsHint: "Country, year, and circumstances",
+                deported: "Have you ever been deported or removed from any country?",
+                deportationDetailsHint: "Country, year, and circumstances",
+                familyInfo: "Family Information",
+                immediateFamilyDetails: "Immediate family details",
+                fatherName: "Father's Full Name",
+                fatherNameHint: "Father's name",
+                fatherNationality: "Father's Nationality",
+                nationality: "Nationality",
+                motherName: "Mother's Full Name",
+                motherNameHint: "Mother's name",
+                motherNationality: "Mother's Nationality",
+                spouseName: "Spouse's Full Name (if married)",
+                spouseNameHint: "Spouse's full name",
+                spouseDOB: "Spouse's Date of Birth",
+                spouseNationality: "Spouse's Nationality",
+                hasChildren: "Do you have children?",
+                childrenDetails: "If Yes, provide children's names and dates of birth",
+                childrenDetailsHint: "Name, DOB for each child",
+                hostInfo: "Host / Inviter Information",
+                ifApplicable: "If applicable",
+                hasHost: "Are you being invited by someone in the destination country?",
+                yesIndividual: "Yes - An Individual",
+                yesCompany: "Yes - A Company/Organization",
+                hostName: "Host/Inviter Name",
+                personOrCompanyName: "Person or company name",
+                hostRelationship: "Relationship to You",
+                relationshipHint: "e.g., Friend, Family, Business Partner",
+                hostAddress: "Host Address",
+                fullAddressDestination: "Full address in destination country",
+                hostPhone: "Host Phone Number",
+                phoneWithCode: "Phone with country code",
+                hostEmail: "Host Email",
+                emergencyContact: "Emergency Contact",
+                emergencyContactDesc: "Someone to contact in case of emergency",
+                emergencyName: "Emergency Contact Full Name",
+                fullName: "Full name",
+                emergencyRelationship: "Relationship to You",
+                emergencyRelationshipHint: "e.g., Spouse, Parent, Sibling",
+                emergencyPhone: "Emergency Contact Phone",
+                emergencyEmail: "Emergency Contact Email",
+                emailIfAvailable: "Email if available",
+                emergencyAddress: "Emergency Contact Address",
+                declarations: "Declarations",
+                readAndConfirm: "Please read and confirm each statement",
+                travelInsurance: "Do you have travel insurance for this trip?",
+                yesAlreadyPurchased: "Yes - Already purchased",
+                yesWillPurchase: "Yes - Will purchase before travel",
+                declarationTruth: "I declare that all information provided in this application is true, complete, and accurate to the best of my knowledge.",
+                declarationFalseInfo: "I understand that providing false or misleading information may result in visa refusal and may affect future visa applications.",
+                declarationDataConsent: "I consent to my personal data being processed for the purpose of this visa application.",
+                declarationDocuments: "I understand that I may be required to provide additional documents and attend an interview as part of the visa application process.",
+                digitalSignature: "Digital Signature (Type your full name)",
+                typeFullName: "Type your full legal name",
+                signatureHint: "By typing your name, you are electronically signing this application",
+                additionalNotes: "Additional Notes or Comments",
+                additionalInfoHint: "Any additional information you'd like to provide",
+                successTitle: "Application Submitted!",
+                successMessage: "Your visa application has been successfully submitted. We have received all your information and will process it shortly.",
+                reference: "Reference:",
+                saveReference: "Please save this reference number for your records.",
+                securePortal: "Secure Visa Application Portal",
+                fillRequired: "Please fill in all required fields marked with *",
+                submitError: "There was an error submitting. Please try again."
+            },
+            ar: {
+                headerTitle: "بوابة طلب التأشيرة",
+                headerSubtitle: "أكمل طلبك بأمان",
+                stepOf: "الخطوة {current} من {total}",
+                continue: "متابعة ←",
+                back: "→ رجوع",
+                submit: "إرسال الطلب ✓",
+                submitting: "جاري الإرسال...",
+                submitAnother: "تقديم طلب آخر",
+                welcomeTitle: "مرحباً بك في طلب التأشيرة",
+                welcomeText: "يرجى اختيار بلد الوجهة للبدء.",
+                selectDestination: "اختر بلد الوجهة",
+                schengen: "شنغن",
+                schengenDesc: "26 دولة",
+                uk: "بريطانيا",
+                ukDesc: "المملكة المتحدة",
+                usa: "أمريكا",
+                usaDesc: "الولايات المتحدة",
+                canada: "كندا",
+                canadaDesc: "كندا",
+                australia: "أستراليا",
+                australiaDesc: "أستراليا",
+                other: "أخرى",
+                otherDesc: "حدد أدناه",
+                specifyCountry: "حدد البلد",
+                enterCountry: "أدخل اسم البلد",
+                personalIdentity: "الهوية الشخصية",
+                asInPassport: "كما هو موضح في جواز السفر",
+                surname: "اسم العائلة / اللقب",
+                surnameHint: "كما هو في جواز السفر",
+                givenNames: "الأسماء الأولى",
+                givenNamesHint: "جميع الأسماء الأولى",
+                previousNames: "الأسماء السابقة / الأخرى",
+                previousNamesHint: "اسم الولادة، الأسماء المستعارة",
+                leaveBlank: "اتركه فارغاً إذا لم ينطبق",
+                gender: "الجنس",
+                select: "اختر",
+                male: "ذكر",
+                female: "أنثى",
+                otherGender: "آخر",
+                dateOfBirth: "تاريخ الميلاد",
+                cityOfBirth: "مدينة الميلاد",
+                cityTown: "المدينة",
+                countryOfBirth: "بلد الميلاد",
+                country: "البلد",
+                currentNationality: "الجنسية الحالية",
+                otherNationalities: "جنسيات أخرى",
+                ifAny: "إن وجدت",
+                maritalStatus: "الحالة الاجتماعية",
+                single: "أعزب/عزباء",
+                married: "متزوج/متزوجة",
+                divorced: "مطلق/مطلقة",
+                widowed: "أرمل/أرملة",
+                separated: "منفصل/منفصلة",
+                civilPartnership: "شراكة مدنية",
+                passportDetails: "تفاصيل جواز السفر",
+                currentPassport: "معلومات جواز السفر الساري",
+                passportValidity: "ℹ️ يجب أن يكون جواز سفرك صالحاً لمدة 6 أشهر على الأقل بعد تواريخ سفرك.",
+                passportNumber: "رقم جواز السفر",
+                enterPassportNumber: "أدخل رقم جواز السفر",
+                countryOfIssue: "بلد الإصدار",
+                issuingCountry: "البلد المُصدر",
+                placeOfIssue: "مكان الإصدار",
+                cityWhereIssued: "المدينة التي صدر فيها",
+                issueDate: "تاريخ الإصدار",
+                expiryDate: "تاريخ الانتهاء",
+                passportType: "نوع جواز السفر",
+                ordinary: "عادي",
+                diplomatic: "دبلوماسي",
+                official: "رسمي",
+                emergency: "طوارئ / مؤقت",
+                otherDocument: "وثيقة سفر أخرى",
+                contactResidence: "الاتصال والإقامة",
+                currentContact: "معلومات الاتصال الحالية",
+                streetAddress: "عنوان الشارع",
+                addressHint: "رقم المنزل، اسم الشارع",
+                city: "المدينة",
+                stateProvince: "المنطقة / المحافظة",
+                stateRegion: "المنطقة",
+                postalCode: "الرمز البريدي",
+                countryOfResidence: "بلد الإقامة",
+                currentCountry: "البلد الحالي",
+                timeAtAddress: "المدة في العنوان الحالي",
+                lessThan1Year: "أقل من سنة",
+                "1to2Years": "1-2 سنة",
+                "2to5Years": "2-5 سنوات",
+                "5PlusYears": "أكثر من 5 سنوات",
+                phoneNumber: "رقم الهاتف",
+                phoneHint: "+966 50 123 4567",
+                includeCountryCode: "شامل رمز البلد",
+                emailAddress: "البريد الإلكتروني",
+                travelInfo: "معلومات السفر",
+                tripDetails: "تفاصيل رحلتك",
+                purposeOfTravel: "غرض السفر",
+                tourism: "سياحة / إجازة",
+                business: "أعمال",
+                visitingFamily: "زيارة عائلة أو أصدقاء",
+                medical: "علاج طبي",
+                education: "تعليم / دراسة",
+                work: "عمل / توظيف",
+                conference: "مؤتمر / فعالية",
+                transit: "عبور",
+                otherPurpose: "أخرى",
+                ifOtherSpecify: "إذا كان غير ذلك، يرجى التحديد",
+                describePurpose: "صف الغرض",
+                arrivalDate: "تاريخ الوصول المتوقع",
+                departureDate: "تاريخ المغادرة المتوقع",
+                durationOfStay: "مدة الإقامة",
+                durationHint: "مثال: 14 يوم",
+                entryType: "نوع الدخول المطلوب",
+                singleEntry: "دخول واحد",
+                multipleEntry: "دخول متعدد",
+                previousVisits: "هل زرت هذا البلد من قبل؟",
+                noNever: "لا، أبداً",
+                yes: "نعم",
+                no: "لا",
+                ifYesDetails: "إذا نعم، قدم التفاصيل",
+                previousVisitHint: "تواريخ ومدة الزيارات السابقة",
+                accommodation: "تفاصيل الإقامة",
+                whereStaying: "أين ستقيم",
+                accommodationType: "نوع الإقامة",
+                hotel: "فندق / نزل",
+                rentedApartment: "شقة مستأجرة",
+                stayingWithFamily: "الإقامة مع أصدقاء/عائلة",
+                companyArranged: "ترتيب الشركة",
+                studentHousing: "سكن طلابي",
+                otherAccom: "أخرى",
+                accommodationName: "اسم مكان الإقامة",
+                hotelOrHostName: "اسم الفندق أو المضيف",
+                accommodationAddress: "عنوان الإقامة",
+                fullAddressWithPostal: "العنوان الكامل شاملاً الرمز البريدي",
+                accommodationPhone: "رقم هاتف الإقامة",
+                hotelOrHostPhone: "رقم هاتف الفندق أو المضيف",
+                bookingReference: "رقم مرجع الحجز",
+                ifAvailable: "إن وجد",
+                employmentFinancial: "الوضع الوظيفي والمالي",
+                workAndFunding: "معلومات العمل والتمويل",
+                employmentStatus: "الحالة الوظيفية",
+                employed: "موظف",
+                selfEmployed: "عمل حر",
+                businessOwner: "صاحب عمل",
+                student: "طالب",
+                retired: "متقاعد",
+                unemployed: "عاطل عن العمل",
+                homemaker: "ربة منزل",
+                employerName: "اسم جهة العمل",
+                organizationName: "اسم المنظمة",
+                employerAddress: "عنوان جهة العمل",
+                fullAddress: "العنوان الكامل",
+                jobTitle: "المسمى الوظيفي",
+                yourRole: "دورك",
+                employerPhone: "هاتف جهة العمل",
+                workPhone: "هاتف العمل",
+                monthlyIncome: "الدخل الشهري (تقريباً)",
+                selectRange: "اختر النطاق",
+                under1000: "أقل من 1,000$",
+                "1000to2500": "1,000$ - 2,500$",
+                "2500to5000": "2,500$ - 5,000$",
+                "5000to10000": "5,000$ - 10,000$",
+                over10000: "أكثر من 10,000$",
+                notApplicable: "لا ينطبق",
+                tripSponsor: "من يتحمل تكاليف الرحلة؟",
+                myself: "أنا",
+                employerCompany: "جهة العمل / الشركة",
+                spousePartner: "الزوج/الزوجة",
+                parents: "الوالدين",
+                otherFamily: "أحد أفراد العائلة",
+                hostInviter: "المضيف / الجهة الداعية",
+                otherSponsor: "أخرى",
+                sponsorDetails: "إذا كان الراعي شخص آخر، قدم تفاصيله",
+                sponsorDetailsHint: "الاسم، العلاقة، ومعلومات الاتصال",
+                travelHistory: "تاريخ السفر",
+                previousVisaTravel: "معلومات التأشيرات والسفر السابقة",
+                honestWarning: "⚠️ يرجى الإجابة بصدق. المعلومات الخاطئة قد تؤدي إلى رفض التأشيرة.",
+                countriesVisited: "الدول التي زرتها في آخر 10 سنوات",
+                countriesVisitedHint: "اذكر الدول (مثال: فرنسا 2022، الإمارات 2021)",
+                visaRefused: "هل سبق أن رُفضت لك تأشيرة؟",
+                refusalDetailsHint: "البلد، السنة، والسبب",
+                overstayed: "هل سبق أن تجاوزت مدة التأشيرة؟",
+                overstayDetailsHint: "البلد، السنة، والظروف",
+                deported: "هل سبق أن تم ترحيلك؟",
+                deportationDetailsHint: "البلد، السنة، والظروف",
+                familyInfo: "معلومات العائلة",
+                immediateFamilyDetails: "تفاصيل العائلة المباشرة",
+                fatherName: "الاسم الكامل للأب",
+                fatherNameHint: "اسم الأب",
+                fatherNationality: "جنسية الأب",
+                nationality: "الجنسية",
+                motherName: "الاسم الكامل للأم",
+                motherNameHint: "اسم الأم",
+                motherNationality: "جنسية الأم",
+                spouseName: "الاسم الكامل للزوج/الزوجة",
+                spouseNameHint: "الاسم الكامل",
+                spouseDOB: "تاريخ ميلاد الزوج/الزوجة",
+                spouseNationality: "جنسية الزوج/الزوجة",
+                hasChildren: "هل لديك أطفال؟",
+                childrenDetails: "إذا نعم، اذكر أسماء وتواريخ ميلاد الأطفال",
+                childrenDetailsHint: "الاسم، تاريخ الميلاد لكل طفل",
+                hostInfo: "معلومات المضيف / الداعي",
+                ifApplicable: "إن وجد",
+                hasHost: "هل تمت دعوتك من قبل شخص في بلد الوجهة؟",
+                yesIndividual: "نعم - فرد",
+                yesCompany: "نعم - شركة/منظمة",
+                hostName: "اسم المضيف/الداعي",
+                personOrCompanyName: "اسم الشخص أو الشركة",
+                hostRelationship: "علاقتك به",
+                relationshipHint: "مثال: صديق، عائلة، شريك عمل",
+                hostAddress: "عنوان المضيف",
+                fullAddressDestination: "العنوان الكامل في بلد الوجهة",
+                hostPhone: "رقم هاتف المضيف",
+                phoneWithCode: "الهاتف مع رمز البلد",
+                hostEmail: "البريد الإلكتروني للمضيف",
+                emergencyContact: "جهة اتصال الطوارئ",
+                emergencyContactDesc: "شخص للاتصال به في حالة الطوارئ",
+                emergencyName: "الاسم الكامل لجهة اتصال الطوارئ",
+                fullName: "الاسم الكامل",
+                emergencyRelationship: "علاقتك به",
+                emergencyRelationshipHint: "مثال: الزوج/الزوجة، أحد الوالدين",
+                emergencyPhone: "هاتف جهة اتصال الطوارئ",
+                emergencyEmail: "البريد الإلكتروني",
+                emailIfAvailable: "البريد الإلكتروني إن وجد",
+                emergencyAddress: "عنوان جهة اتصال الطوارئ",
+                declarations: "الإقرارات",
+                readAndConfirm: "يرجى قراءة وتأكيد كل بيان",
+                travelInsurance: "هل لديك تأمين سفر؟",
+                yesAlreadyPurchased: "نعم - تم شراؤه بالفعل",
+                yesWillPurchase: "نعم - سأشتريه قبل السفر",
+                declarationTruth: "أقر بأن جميع المعلومات صحيحة وكاملة ودقيقة.",
+                declarationFalseInfo: "أفهم أن المعلومات الخاطئة قد تؤدي إلى رفض التأشيرة.",
+                declarationDataConsent: "أوافق على معالجة بياناتي الشخصية لهذا الطلب.",
+                declarationDocuments: "أفهم أنه قد يُطلب مني مستندات إضافية ومقابلة.",
+                digitalSignature: "التوقيع الرقمي (اكتب اسمك الكامل)",
+                typeFullName: "اكتب اسمك القانوني الكامل",
+                signatureHint: "بكتابة اسمك، فإنك توقع إلكترونياً",
+                additionalNotes: "ملاحظات إضافية",
+                additionalInfoHint: "أي معلومات إضافية",
+                successTitle: "تم إرسال الطلب!",
+                successMessage: "تم إرسال طلب التأشيرة بنجاح. سنعالجه قريباً.",
+                reference: "الرقم المرجعي:",
+                saveReference: "يرجى حفظ هذا الرقم المرجعي.",
+                securePortal: "بوابة طلب التأشيرة الآمنة",
+                fillRequired: "يرجى ملء جميع الحقول المطلوبة المحددة بعلامة *",
+                submitError: "حدث خطأ. يرجى المحاولة مرة أخرى."
+            },
+            fr: {
+                headerTitle: "Portail de Demande de Visa",
+                headerSubtitle: "Complétez votre demande en sécurité",
+                stepOf: "Étape {current} sur {total}",
+                continue: "Continuer →",
+                back: "← Retour",
+                submit: "Soumettre la Demande ✓",
+                submitting: "Envoi en cours...",
+                submitAnother: "Soumettre une Autre Demande",
+                welcomeTitle: "Bienvenue dans Votre Demande de Visa",
+                welcomeText: "Sélectionnez votre pays de destination pour commencer.",
+                selectDestination: "Sélectionnez le Pays de Destination",
+                schengen: "Schengen",
+                schengenDesc: "26 Pays",
+                uk: "Royaume-Uni",
+                ukDesc: "Royaume-Uni",
+                usa: "États-Unis",
+                usaDesc: "États-Unis",
+                canada: "Canada",
+                canadaDesc: "Canada",
+                australia: "Australie",
+                australiaDesc: "Australie",
+                other: "Autre",
+                otherDesc: "Précisez ci-dessous",
+                specifyCountry: "Précisez le Pays",
+                enterCountry: "Entrez le nom du pays",
+                personalIdentity: "Identité Personnelle",
+                asInPassport: "Tel qu'indiqué sur votre passeport",
+                surname: "Nom de Famille",
+                surnameHint: "Tel que sur le passeport",
+                givenNames: "Prénoms",
+                givenNamesHint: "Tous les prénoms",
+                previousNames: "Noms Précédents",
+                previousNamesHint: "Nom de jeune fille, pseudonymes",
+                leaveBlank: "Laissez vide si non applicable",
+                gender: "Sexe",
+                select: "Sélectionner",
+                male: "Masculin",
+                female: "Féminin",
+                otherGender: "Autre",
+                dateOfBirth: "Date de Naissance",
+                cityOfBirth: "Ville de Naissance",
+                cityTown: "Ville",
+                countryOfBirth: "Pays de Naissance",
+                country: "Pays",
+                currentNationality: "Nationalité Actuelle",
+                otherNationalities: "Autres Nationalités",
+                ifAny: "Le cas échéant",
+                maritalStatus: "État Civil",
+                single: "Célibataire",
+                married: "Marié(e)",
+                divorced: "Divorcé(e)",
+                widowed: "Veuf/Veuve",
+                separated: "Séparé(e)",
+                civilPartnership: "Partenariat Civil",
+                passportDetails: "Détails du Passeport",
+                currentPassport: "Informations du passeport valide",
+                passportValidity: "ℹ️ Votre passeport doit être valide au moins 6 mois après vos dates de voyage.",
+                passportNumber: "Numéro de Passeport",
+                enterPassportNumber: "Entrez le numéro",
+                countryOfIssue: "Pays de Délivrance",
+                issuingCountry: "Pays émetteur",
+                placeOfIssue: "Lieu de Délivrance",
+                cityWhereIssued: "Ville de délivrance",
+                issueDate: "Date de Délivrance",
+                expiryDate: "Date d'Expiration",
+                passportType: "Type de Passeport",
+                ordinary: "Ordinaire",
+                diplomatic: "Diplomatique",
+                official: "Officiel",
+                emergency: "Urgence / Temporaire",
+                otherDocument: "Autre Document",
+                contactResidence: "Contact et Résidence",
+                currentContact: "Vos coordonnées actuelles",
+                streetAddress: "Adresse",
+                addressHint: "Numéro, Rue",
+                city: "Ville",
+                stateProvince: "État/Province",
+                stateRegion: "Région",
+                postalCode: "Code Postal",
+                countryOfResidence: "Pays de Résidence",
+                currentCountry: "Pays actuel",
+                timeAtAddress: "Durée à l'Adresse Actuelle",
+                lessThan1Year: "Moins d'un an",
+                "1to2Years": "1-2 ans",
+                "2to5Years": "2-5 ans",
+                "5PlusYears": "Plus de 5 ans",
+                phoneNumber: "Numéro de Téléphone",
+                phoneHint: "+33 6 12 34 56 78",
+                includeCountryCode: "Inclure l'indicatif",
+                emailAddress: "Adresse Email",
+                travelInfo: "Informations de Voyage",
+                tripDetails: "Détails de votre voyage",
+                purposeOfTravel: "Motif du Voyage",
+                tourism: "Tourisme / Vacances",
+                business: "Affaires",
+                visitingFamily: "Visite Famille ou Amis",
+                medical: "Traitement Médical",
+                education: "Éducation / Études",
+                work: "Travail / Emploi",
+                conference: "Conférence / Événement",
+                transit: "Transit",
+                otherPurpose: "Autre",
+                ifOtherSpecify: "Si Autre, Précisez",
+                describePurpose: "Décrivez le motif",
+                arrivalDate: "Date d'Arrivée Prévue",
+                departureDate: "Date de Départ Prévue",
+                durationOfStay: "Durée du Séjour",
+                durationHint: "ex: 14 jours",
+                entryType: "Type d'Entrée",
+                singleEntry: "Entrée Unique",
+                multipleEntry: "Entrées Multiples",
+                previousVisits: "Avez-vous déjà visité ce pays?",
+                noNever: "Non, jamais",
+                yes: "Oui",
+                no: "Non",
+                ifYesDetails: "Si Oui, donnez des détails",
+                previousVisitHint: "Dates et durée des visites",
+                accommodation: "Détails de l'Hébergement",
+                whereStaying: "Où allez-vous séjourner",
+                accommodationType: "Type d'Hébergement",
+                hotel: "Hôtel / Auberge",
+                rentedApartment: "Appartement Loué",
+                stayingWithFamily: "Chez des Amis/Famille",
+                companyArranged: "Organisé par l'Entreprise",
+                studentHousing: "Logement Étudiant",
+                otherAccom: "Autre",
+                accommodationName: "Nom de l'Hébergement",
+                hotelOrHostName: "Nom de l'hôtel ou hôte",
+                accommodationAddress: "Adresse de l'Hébergement",
+                fullAddressWithPostal: "Adresse complète avec code postal",
+                accommodationPhone: "Téléphone de l'Hébergement",
+                hotelOrHostPhone: "Téléphone hôtel ou hôte",
+                bookingReference: "Numéro de Réservation",
+                ifAvailable: "Si disponible",
+                employmentFinancial: "Situation Professionnelle et Financière",
+                workAndFunding: "Informations travail et financement",
+                employmentStatus: "Situation Professionnelle",
+                employed: "Employé(e)",
+                selfEmployed: "Indépendant",
+                businessOwner: "Chef d'Entreprise",
+                student: "Étudiant(e)",
+                retired: "Retraité(e)",
+                unemployed: "Sans Emploi",
+                homemaker: "Au Foyer",
+                employerName: "Nom de l'Employeur",
+                organizationName: "Nom de l'organisation",
+                employerAddress: "Adresse de l'Employeur",
+                fullAddress: "Adresse complète",
+                jobTitle: "Votre Poste",
+                yourRole: "Votre fonction",
+                employerPhone: "Téléphone Employeur",
+                workPhone: "Téléphone professionnel",
+                monthlyIncome: "Revenu Mensuel (Approximatif)",
+                selectRange: "Sélectionnez",
+                under1000: "Moins de 1 000€",
+                "1000to2500": "1 000€ - 2 500€",
+                "2500to5000": "2 500€ - 5 000€",
+                "5000to10000": "5 000€ - 10 000€",
+                over10000: "Plus de 10 000€",
+                notApplicable: "Non Applicable",
+                tripSponsor: "Qui finance ce voyage?",
+                myself: "Moi-même",
+                employerCompany: "Employeur / Entreprise",
+                spousePartner: "Conjoint(e)",
+                parents: "Parents",
+                otherFamily: "Autre Membre Famille",
+                hostInviter: "Hôte / Invitant",
+                otherSponsor: "Autre",
+                sponsorDetails: "Si financé par quelqu'un d'autre, ses coordonnées",
+                sponsorDetailsHint: "Nom, relation et contact du sponsor",
+                travelHistory: "Historique de Voyage",
+                previousVisaTravel: "Informations visas et voyages précédents",
+                honestWarning: "⚠️ Répondez honnêtement. Les fausses informations peuvent entraîner un refus.",
+                countriesVisited: "Pays visités ces 10 dernières années",
+                countriesVisitedHint: "Listez les pays (ex: France 2022, EAU 2021)",
+                visaRefused: "Avez-vous déjà eu un refus de visa?",
+                refusalDetailsHint: "Pays, année et raison",
+                overstayed: "Avez-vous dépassé la durée d'un visa?",
+                overstayDetailsHint: "Pays, année et circonstances",
+                deported: "Avez-vous été expulsé d'un pays?",
+                deportationDetailsHint: "Pays, année et circonstances",
+                familyInfo: "Informations Familiales",
+                immediateFamilyDetails: "Détails famille proche",
+                fatherName: "Nom Complet du Père",
+                fatherNameHint: "Nom du père",
+                fatherNationality: "Nationalité du Père",
+                nationality: "Nationalité",
+                motherName: "Nom Complet de la Mère",
+                motherNameHint: "Nom de la mère",
+                motherNationality: "Nationalité de la Mère",
+                spouseName: "Nom Complet du Conjoint",
+                spouseNameHint: "Nom complet",
+                spouseDOB: "Date de Naissance Conjoint",
+                spouseNationality: "Nationalité Conjoint",
+                hasChildren: "Avez-vous des enfants?",
+                childrenDetails: "Si Oui, noms et dates de naissance",
+                childrenDetailsHint: "Nom, date pour chaque enfant",
+                hostInfo: "Informations Hôte / Invitant",
+                ifApplicable: "Le cas échéant",
+                hasHost: "Êtes-vous invité par quelqu'un?",
+                yesIndividual: "Oui - Un Particulier",
+                yesCompany: "Oui - Une Entreprise",
+                hostName: "Nom de l'Hôte",
+                personOrCompanyName: "Nom personne ou entreprise",
+                hostRelationship: "Relation avec Vous",
+                relationshipHint: "ex: Ami, Famille, Partenaire",
+                hostAddress: "Adresse de l'Hôte",
+                fullAddressDestination: "Adresse complète destination",
+                hostPhone: "Téléphone Hôte",
+                phoneWithCode: "Téléphone avec indicatif",
+                hostEmail: "Email Hôte",
+                emergencyContact: "Contact d'Urgence",
+                emergencyContactDesc: "Personne à contacter en urgence",
+                emergencyName: "Nom Complet Contact Urgence",
+                fullName: "Nom complet",
+                emergencyRelationship: "Relation avec Vous",
+                emergencyRelationshipHint: "ex: Conjoint, Parent",
+                emergencyPhone: "Téléphone Contact Urgence",
+                emergencyEmail: "Email Contact Urgence",
+                emailIfAvailable: "Email si disponible",
+                emergencyAddress: "Adresse Contact Urgence",
+                declarations: "Déclarations",
+                readAndConfirm: "Lisez et confirmez chaque déclaration",
+                travelInsurance: "Avez-vous une assurance voyage?",
+                yesAlreadyPurchased: "Oui - Déjà souscrite",
+                yesWillPurchase: "Oui - Je la souscrirai",
+                declarationTruth: "Je déclare que toutes les informations sont vraies et exactes.",
+                declarationFalseInfo: "Je comprends que les fausses informations peuvent entraîner un refus.",
+                declarationDataConsent: "Je consens au traitement de mes données pour cette demande.",
+                declarationDocuments: "Je comprends que des documents supplémentaires peuvent être demandés.",
+                digitalSignature: "Signature Numérique (Tapez votre nom)",
+                typeFullName: "Tapez votre nom légal complet",
+                signatureHint: "En tapant votre nom, vous signez électroniquement",
+                additionalNotes: "Notes Supplémentaires",
+                additionalInfoHint: "Informations supplémentaires",
+                successTitle: "Demande Soumise!",
+                successMessage: "Votre demande a été soumise avec succès. Nous la traiterons sous peu.",
+                reference: "Référence:",
+                saveReference: "Conservez ce numéro de référence.",
+                securePortal: "Portail de Demande de Visa Sécurisé",
+                fillRequired: "Veuillez remplir tous les champs obligatoires marqués d'un *",
+                submitError: "Une erreur s'est produite. Veuillez réessayer."
+            }
+        };
+
+        let currentLang = 'en';
+        let currentStep = 0;
+        const totalSteps = 11;
+        let selectedCountry = '';
+
+        function selectLanguage(lang) {
+            document.querySelectorAll('.language-card').forEach(c => c.classList.remove('selected'));
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('selected');
+            currentLang = lang;
+        }
+
+        function confirmLanguage() {
+            if (!currentLang) currentLang = 'en';
+            
+            if (currentLang === 'ar') {
+                document.body.classList.add('rtl');
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+            } else {
+                document.body.classList.remove('rtl');
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = 'ltr';
+            }
+            
+            applyTranslations();
+            currentStep = 1;
+            showStep(currentStep);
+        }
+
+        function applyTranslations() {
+            const t = translations[currentLang];
+            
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            document.querySelectorAll('[data-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const t = translations[currentLang];
+            const stepText = t.stepOf.replace('{current}', currentStep).replace('{total}', totalSteps);
+            document.getElementById('progressText').textContent = stepText;
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            if (step === 0) {
+                document.getElementById('step0').classList.add('active');
+                document.getElementById('progressContainer').style.display = 'none';
+            } else {
+                document.getElementById('step' + step).classList.add('active');
+                document.getElementById('progressContainer').style.display = 'block';
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateProgress();
+        }
+
+        function nextStep(current) {
+            const currentStepEl = document.getElementById('step' + current);
+            const requiredFields = currentStepEl.querySelectorAll('[required]');
+            let valid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value && !field.checked) {
+                    field.style.borderColor = '#ef4444';
+                    valid = false;
+                } else {
+                    field.style.borderColor = '#e2e8f0';
+                }
+            });
+
+            if (current === 1 && !selectedCountry) {
+                alert(translations[currentLang].fillRequired);
+                return;
+            }
+
+            if (!valid) {
+                alert(translations[currentLang].fillRequired);
+                return;
+            }
+
+            if (current < totalSteps) {
+                currentStep = current + 1;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep(current) {
+            if (current > 1) {
+                currentStep = current - 1;
+                showStep(currentStep);
+            } else if (current === 1) {
+                currentStep = 0;
+                showStep(0);
+            }
+        }
+
+        function selectCountry(element) {
+            document.querySelectorAll('.country-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            selectedCountry = element.dataset.country;
+
+            if (selectedCountry === 'Other') {
+                document.getElementById('otherCountryDiv').classList.remove('hidden');
+            } else {
+                document.getElementById('otherCountryDiv').classList.add('hidden');
+            }
+        }
+
+        function toggleHostFields() {
+            const hasHost = document.getElementById('hasHost').value;
+            const hostFields = document.getElementById('hostFields');
+            
+            if (hasHost.includes('Yes')) {
+                hostFields.classList.remove('hidden');
+            } else {
+                hostFields.classList.add('hidden');
+            }
+        }
+
+        function toggleEmployerFields() {
+            const status = document.getElementById('employmentStatus').value;
+            const employerFields = document.getElementById('employerFields');
+            
+            if (['Unemployed', 'Retired', 'Homemaker'].includes(status)) {
+                employerFields.style.display = 'none';
+            } else {
+                employerFields.style.display = 'block';
+            }
+        }
+
+        function getValue(id) {
+            const el = document.getElementById(id);
+            return el ? el.value : '';
+        }
+
+        function getChecked(id) {
+            const el = document.getElementById(id);
+            return el && el.checked ? 'Yes' : 'No';
+        }
+
+        async function submitForm() {
+            // Validate final step
+            const currentStepEl = document.getElementById('step11');
+            const requiredFields = currentStepEl.querySelectorAll('[required]');
+            let valid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value && !field.checked) {
+                    field.style.borderColor = '#ef4444';
+                    valid = false;
+                } else {
+                    field.style.borderColor = '#e2e8f0';
+                }
+            });
+
+            if (!valid) {
+                alert(translations[currentLang].fillRequired);
+                return;
+            }
+
+            // Show loading
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            submitBtn.disabled = true;
+            submitText.innerHTML = '<span class="loading-spinner"></span>' + translations[currentLang].submitting;
+
+            // Generate reference number
+            const refNumber = 'VSA-' + Date.now().toString(36).toUpperCase();
+
+            // Collect all form data
+            const formData = {
+                language: currentLang === 'ar' ? 'Arabic' : (currentLang === 'fr' ? 'French' : 'English'),
+                destinationCountry: selectedCountry === 'Other' ? getValue('otherCountry') : selectedCountry,
+                surname: getValue('surname'),
+                givenNames: getValue('givenNames'),
+                previousNames: getValue('previousNames'),
+                gender: getValue('gender'),
+                dateOfBirth: getValue('dateOfBirth'),
+                cityOfBirth: getValue('cityOfBirth'),
+                countryOfBirth: getValue('countryOfBirth'),
+                currentNationality: getValue('currentNationality'),
+                otherNationalities: getValue('otherNationalities'),
+                maritalStatus: getValue('maritalStatus'),
+                passportNumber: getValue('passportNumber'),
+                passportCountry: getValue('passportCountry'),
+                passportPlace: getValue('passportPlace'),
+                passportIssueDate: getValue('passportIssueDate'),
+                passportExpiryDate: getValue('passportExpiryDate'),
+                passportType: getValue('passportType'),
+                streetAddress: getValue('streetAddress'),
+                city: getValue('city'),
+                stateProvince: getValue('stateProvince'),
+                postalCode: getValue('postalCode'),
+                countryOfResidence: getValue('countryOfResidence'),
+                timeAtAddress: getValue('timeAtAddress'),
+                phoneNumber: getValue('phoneNumber'),
+                emailAddress: getValue('emailAddress'),
+                purposeOfTravel: getValue('purposeOfTravel'),
+                purposeOther: getValue('purposeOther'),
+                arrivalDate: getValue('arrivalDate'),
+                departureDate: getValue('departureDate'),
+                durationOfStay: getValue('durationOfStay'),
+                entryType: getValue('entryType'),
+                previousVisits: getValue('previousVisits'),
+                previousVisitDetails: getValue('previousVisitDetails'),
+                accommodationType: getValue('accommodationType'),
+                accommodationName: getValue('accommodationName'),
+                accommodationAddress: getValue('accommodationAddress'),
+                accommodationPhone: getValue('accommodationPhone'),
+                bookingReference: getValue('bookingReference'),
+                employmentStatus: getValue('employmentStatus'),
+                employerName: getValue('employerName'),
+                employerAddress: getValue('employerAddress'),
+                jobTitle: getValue('jobTitle'),
+                employerPhone: getValue('employerPhone'),
+                monthlyIncome: getValue('monthlyIncome'),
+                tripSponsor: getValue('tripSponsor'),
+                sponsorDetails: getValue('sponsorDetails'),
+                countriesVisited: getValue('countriesVisited'),
+                visaRefusal: getValue('visaRefusal'),
+                visaRefusalDetails: getValue('visaRefusalDetails'),
+                overstayHistory: getValue('overstayHistory'),
+                overstayDetails: getValue('overstayDetails'),
+                deportationHistory: getValue('deportationHistory'),
+                deportationDetails: getValue('deportationDetails'),
+                fatherName: getValue('fatherName'),
+                fatherNationality: getValue('fatherNationality'),
+                motherName: getValue('motherName'),
+                motherNationality: getValue('motherNationality'),
+                spouseName: getValue('spouseName'),
+                spouseDOB: getValue('spouseDOB'),
+                spouseNationality: getValue('spouseNationality'),
+                hasChildren: getValue('hasChildren'),
+                childrenDetails: getValue('childrenDetails'),
+                hasHost: getValue('hasHost'),
+                hostName: getValue('hostName'),
+                hostRelationship: getValue('hostRelationship'),
+                hostAddress: getValue('hostAddress'),
+                hostPhone: getValue('hostPhone'),
+                hostEmail: getValue('hostEmail'),
+                emergencyName: getValue('emergencyName'),
+                emergencyRelationship: getValue('emergencyRelationship'),
+                emergencyPhone: getValue('emergencyPhone'),
+                emergencyEmail: getValue('emergencyEmail'),
+                emergencyAddress: getValue('emergencyAddress'),
+                travelInsurance: getValue('travelInsurance'),
+                declarationTruth: getChecked('dec1'),
+                declarationFalseInfo: getChecked('dec2'),
+                declarationDataConsent: getChecked('dec3'),
+                declarationDocuments: getChecked('dec4'),
+                digitalSignature: getValue('digitalSignature'),
+                additionalNotes: getValue('additionalNotes'),
+                referenceNumber: refNumber
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // Show success
+                document.getElementById('displayRef').textContent = refNumber;
+                document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                document.getElementById('successPage').classList.add('active');
+                document.getElementById('progressContainer').style.display = 'none';
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert(translations[currentLang].submitError);
+                submitBtn.disabled = false;
+                submitText.textContent = translations[currentLang].submit;
+            }
+        }
+
+        // Initialize
+        document.getElementById('progressContainer').style.display = 'none';
+    </script>
+</body>
+</html>
